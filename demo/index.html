@@ -1,0 +1,238 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelPress — Image Compressor &amp; Resizer | Live Demo</title><meta name="description" content="Compress, resize and convert images in batch right in your browser with before/after sizes and ZIP download. Interactive demo of the PHP + MySQL app.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1e1b4b;background:#f5f3ff;line-height:1.55}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+nav{position:sticky;top:0;z-index:50;background:rgba(30,16,64,.88);backdrop-filter:blur(14px);color:#fff}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.logo{font-weight:900;font-size:1.25rem;text-decoration:none}.logo span{color:#c4b5fd}
+.links{display:flex;gap:22px}.links a{text-decoration:none;font-weight:600;opacity:.92}.burger{display:none;background:none;border:1px solid #ffffff55;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+.hero{background:radial-gradient(800px 420px at 85% 0%,#8b5cf655,transparent),linear-gradient(135deg,#1e1040,#4c1d95 55%,#7c3aed);color:#fff;padding:72px 0 64px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:800;color:#ddd6fe}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.05;margin:.35em 0}.lead{font-size:1.13rem;max-width:720px;color:#ede9fe}
+.btn{display:inline-block;border:0;cursor:pointer;border-radius:12px;padding:12px 20px;font-weight:800;font-size:.98rem;text-decoration:none;background:#7c3aed;color:#fff;box-shadow:0 8px 24px #7c3aed40;transition:.15s}
+.btn:hover{transform:translateY(-1px)}.btn.ghost{background:#ffffff1a;color:#fff;border:1px solid #ffffff55;box-shadow:none}.btn.light{background:#fff;color:#4c1d95}.btn.small{padding:8px 14px;font-size:.88rem}.btn.alt{background:#fff;color:#6d28d9;border:1.5px solid #ddd6fe;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}.stat b{font-size:1.5rem;display:block}.stat span{color:#ddd6fe;font-size:.88rem}
+section{padding:56px 0}h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:.2em 0 .4em}.sub{color:#5b5470;max-width:760px}
+.card{background:#fff;border:1px solid #e6e0f5;border-radius:18px;padding:24px;box-shadow:0 10px 30px #4c1d950d}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+label{font-weight:700;font-size:.9rem;display:block;margin:12px 0 5px}
+input,select{width:100%;padding:11px 13px;border:1.5px solid #ddd3f5;border-radius:11px;font:inherit;background:#fcfaff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>*{flex:1}.row .btn{flex:0 0 auto}
+.drop{border:2px dashed #c4b5fd;border-radius:16px;padding:30px;text-align:center;background:#faf8ff;cursor:pointer}.drop.over{background:#ede9fe}
+.badge{display:inline-block;background:#ede9fe;color:#5b21b6;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.badge.sim{background:#fef3c7;color:#92400e}.muted{color:#6d6785;font-size:.92rem}.ok{color:#15803d;font-weight:700}.err{color:#b91c1c;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.93rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #efeaff;vertical-align:middle}
+td img{width:84px;height:58px;object-fit:cover;border-radius:9px;border:1px solid #eee}
+.price{font-size:2rem;font-weight:900}.price small{font-size:.9rem;color:#6d6785}
+details{background:#fff;border:1px solid #e6e0f5;border-radius:14px;padding:16px 20px;margin:10px 0}summary{font-weight:800;cursor:pointer}
+.meter{height:12px;background:#ede9fe;border-radius:999px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#06b6d4);width:0;transition:.4s}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:#1e1b4b;color:#fff;padding:13px 22px;border-radius:13px;font-weight:700;transition:.3s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}footer{background:#170b38;color:#ddd6fe;padding:38px 0}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}.links{display:none;position:absolute;top:58px;right:18px;background:#1e1040;flex-direction:column;padding:16px;border-radius:14px}.links.open{display:flex}.burger{display:block}}
+</style></head><body>
+<nav><div class="wrap navin"><a class="logo" href="#top">Pixel<span>Press</span></a>
+<div class="links" id="navLinks"><a href="#tool">Compressor</a><a href="#history">History</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+<button class="burger" id="burger" aria-label="Menu">☰</button></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<p class="eyebrow">Image Compressor &amp; Resizer · Live browser demo</p>
+<h1>Shrink images by up to 90% — without uploading them.</h1>
+<p class="lead">Batch-compress, resize and convert JPEG, PNG and WebP images entirely in your browser, with honest before/after sizes for every file and a one-click ZIP of the results. The full PHP + MySQL app adds private history, accounts and an optional server engine.</p>
+<div class="row" style="justify-content:flex-start"><a class="btn light" href="#tool">Compress images</a><button class="btn ghost" id="heroSample">Try with sample photos</button></div>
+<div class="stats"><div class="stat"><b>Batch</b><span>queue processing</span></div><div class="stat"><b>EXIF</b><span>metadata stripped</span></div><div class="stat"><b>ZIP</b><span>download all</span></div><div class="stat"><b>₹0</b><span>free plan</span></div></div>
+</div></header>
+
+<section id="tool"><div class="wrap">
+<span class="badge">Working demo</span><h2>Compress, resize &amp; convert</h2>
+<p class="sub">Re-encoding strips EXIF/metadata. Transparency is preserved for PNG/WebP; JPEG gets a white background. Animated GIF/WebP keep the first frame only — the same honest behavior as the full app.</p>
+<div class="card">
+<div class="drop" id="drop">Drag &amp; drop images here, or click to choose<br><span class="muted">JPEG, PNG, WebP, GIF, BMP — whatever your browser can decode</span></div>
+<input type="file" id="fileInput" accept="image/*" multiple hidden>
+<div class="row">
+<div><label for="format">Output format</label><select id="format"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp" id="webpOpt">WebP</option></select></div>
+<div><label for="maxW">Max width (px, 0 = keep)</label><input id="maxW" type="number" value="1600" min="0" max="12000"></div>
+<div><label for="maxH">Max height (px, 0 = keep)</label><input id="maxH" type="number" value="1600" min="0" max="12000"></div>
+<div><label for="preset">Preset</label><select id="preset"><option value="">Custom</option><option value="web">Web (1600px, 80%)</option><option value="thumb">Thumbnail (480px, 75%)</option><option value="social">Social (1080px, 85%)</option><option value="print">Print quality (keep size, 95%)</option></select></div>
+</div>
+<label for="quality">Quality: <span id="qVal">82</span>% <span class="muted">(JPEG/WebP; PNG is lossless)</span></label>
+<input id="quality" type="range" min="10" max="100" value="82">
+<div class="row" style="margin-top:14px">
+<button class="btn" id="process">Compress all</button>
+<button class="btn alt" id="sample">Add sample photos</button>
+<button class="btn alt" id="downloadAll" disabled>Download all (ZIP)</button>
+<button class="btn alt" id="clear">Clear queue</button>
+</div>
+<p id="status" class="muted"></p>
+<div class="meter" aria-hidden="true"><i id="savingsBar"></i></div>
+<p id="totals" class="muted"></p>
+<div style="overflow-x:auto"><table><thead><tr><th>Preview</th><th>File</th><th>Before</th><th>After</th><th>Saved</th><th>Download</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></div></section>
+
+<section id="history" style="background:#fff"><div class="wrap">
+<span class="badge">History</span><h2>Processing history</h2>
+<p class="sub"><span class="badge sim">Demo note</span> History metadata is kept in your browser; result files live in this tab. In the full app, saved results are re-validated on the server, stored privately outside the public folder, and served only to their owner with expiry and re-download.</p>
+<div class="card"><div style="overflow-x:auto"><table><thead><tr><th>When</th><th>File</th><th>Format</th><th>Size</th><th>Saved</th></tr></thead><tbody id="histRows"></tbody></table></div>
+<div class="row" style="margin-top:14px"><button class="btn alt" id="exportHist">Export history (CSV)</button><button class="btn alt" id="clearHist">Clear history</button></div></div>
+</div></section>
+
+<section id="features"><div class="wrap"><span class="badge">Full app</span><h2>What the full PHP app adds</h2>
+<div class="grid3">
+<div class="card"><h3>🗄️ Private saved library</h3><p>Logged-in users save results server-side. Every file is re-validated by content, capped by size/dimensions/pixels, stored under a random name and served only to its owner. ZIP download included.</p></div>
+<div class="card"><h3>🖥️ Optional server engine</h3><p>If the host has the GD extension, a server-side compress/resize/convert form appears automatically. Without GD it is labeled “not available” — never faked. AVIF output is not in this build.</p></div>
+<div class="card"><h3>🔐 Accounts &amp; admin</h3><p>Hashed passwords, session regeneration, login rate limits, CSRF on every POST including the save API, and an admin panel (first user becomes admin) with stats and audit log.</p></div>
+<div class="card"><h3>⏰ Expiry &amp; limits</h3><p>Guests get a smaller batch; accounts get more files, history and ZIP. Saved images expire on a configurable schedule cleaned by cron.</p></div>
+<div class="card"><h3>📧 Not connected</h3><p>Email/password-reset mail and payments are not connected. Reset links show on-screen in demo mode only, clearly labeled.</p></div>
+<div class="card"><h3>🛠️ Zero dependencies</h3><p>Core PHP 8 + MySQL, vanilla JS, no framework or CDN. Sizing math lives in a Node-testable module mirrored in PHP.</p></div>
+</div></div></section>
+
+<section id="pricing" style="background:#fff"><div class="wrap"><span class="badge">Sample pricing</span><h2>Simple pricing in ₹</h2>
+<p class="sub">Sample prices — the owner sets real prices. No payment gateway is connected, so plan buttons explain that instead of taking money.</p>
+<div class="grid3" id="plans"></div></div></section>
+
+<section id="faq"><div class="wrap"><h2>Frequently asked questions</h2>
+<details><summary>Do my images leave my device in this demo?</summary><p>No. Compression happens with the browser Canvas API on your device. In the full app, only results you choose to save are uploaded to your own server.</p></details>
+<details><summary>Why is WebP sometimes unavailable?</summary><p>WebP output depends on your browser's encoder. The demo detects real encode support live and disables the option when unsupported, instead of silently producing another format.</p></details>
+<details><summary>What happens to animated GIFs and metadata?</summary><p>Animated images keep the first frame only (you are warned), and re-encoding strips EXIF/metadata — useful before sharing photos publicly.</p></details>
+<details><summary>How do I install the full app?</summary><p>Point your domain at <code>public/</code>, open <code>install.php</code>, enter MySQL details, register the first account (admin), delete the installer. A zero-config SQLite demo mode is included.</p></details>
+</div></section>
+
+<footer><div class="wrap"><strong>PixelPress</strong> — Image Compressor &amp; Resizer · Built by Shubham Bagde · Demo processing stays in your browser.</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3400)}
+$("burger").onclick=()=>$("navLinks").classList.toggle("open");
+const fmtBytes=n=>{for(const u of["B","KB","MB","GB"]){if(n<1024||u==="GB")return (u==="B"?Math.round(n):n.toFixed(1))+" "+u;n/=1024}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+
+/* detect real WebP encode support, like the full app */
+(function(){const c=document.createElement("canvas");c.width=c.height=2;
+  const ok=c.toDataURL("image/webp").startsWith("data:image/webp");
+  if(!ok){$("webpOpt").disabled=true;$("webpOpt").textContent="WebP (not supported by this browser)"}})();
+
+let queue=[]; // {file,name,url,w,h,result:{blob,url,w,h,name,format}}
+let hist=[];try{hist=JSON.parse(localStorage.getItem("pixelpress-history")||"[]")}catch(e){}
+function saveHist(){localStorage.setItem("pixelpress-history",JSON.stringify(hist.slice(0,80)));renderHist()}
+function renderHist(){$("histRows").innerHTML=hist.length?hist.slice(0,15).map(h=>"<tr><td>"+esc(h.when)+"</td><td>"+esc(h.name)+"</td><td>"+esc(h.format)+"</td><td>"+fmtBytes(h.size)+"</td><td>"+h.saved+"%</td></tr>").join(""):'<tr><td colspan="5" class="muted">Nothing processed yet.</td></tr>'}
+
+function fitSize(w,h,maxW,maxH){let s=1;if(maxW>0)s=Math.min(s,maxW/w);if(maxH>0)s=Math.min(s,maxH/h);s=Math.min(1,s);return[Math.max(1,Math.round(w*s)),Math.max(1,Math.round(h*s))]}
+async function addFiles(files){
+  for(const f of files){
+    if(!f.type.startsWith("image/")){toast(f.name+" is not an image — skipped");continue}
+    try{const bmp=await createImageBitmap(f);
+      queue.push({file:f,name:f.name,url:URL.createObjectURL(f),w:bmp.width,h:bmp.height,result:null});
+      if(/gif|webp/.test(f.type))toast("Note: animated "+f.name+" will keep its first frame only.");
+    }catch(e){toast("Could not decode "+f.name+" in this browser — skipped")}
+  }render();
+}
+function render(){
+  $("rows").innerHTML=queue.length?queue.map((it,i)=>{
+    const r=it.result;
+    return "<tr><td><img src='"+(r?r.url:it.url)+"' alt=''></td><td><strong>"+esc(it.name)+"</strong><br><span class='muted'>"+it.w+"×"+it.h+(r?" → "+r.w+"×"+r.h:"")+"</span></td>"+
+    "<td>"+fmtBytes(it.file.size)+"</td><td>"+(r?fmtBytes(r.blob.size):"<span class='muted'>pending</span>")+"</td>"+
+    "<td>"+(r?'<span class="'+(r.blob.size<it.file.size?"ok":"err")+'">'+Math.round((1-r.blob.size/it.file.size)*100)+"%</span>":"—")+"</td>"+
+    '<td>'+(r?'<button class="btn small" data-dl="'+i+'">Download</button> ':"")+'<button class="btn small alt" data-rm="'+i+'">Remove</button></td></tr>'}).join("")
+    :'<tr><td colspan="6" class="muted">Queue is empty — drop images above or add sample photos.</td></tr>';
+  const done=queue.filter(q=>q.result);
+  $("downloadAll").disabled=!done.length;
+  if(done.length){const before=done.reduce((s,q)=>s+q.file.size,0),after=done.reduce((s,q)=>s+q.result.blob.size,0);
+    const pct=Math.round((1-after/before)*100);
+    $("totals").innerHTML="Batch total: <strong>"+fmtBytes(before)+" → "+fmtBytes(after)+"</strong> ("+pct+"% saved across "+done.length+" file(s))";
+    $("savingsBar").style.width=Math.max(0,Math.min(100,pct))+"%";
+  }else{$("totals").textContent="";$("savingsBar").style.width="0"}
+}
+$("rows").addEventListener("click",e=>{
+  const dl=e.target.closest("[data-dl]"),rm=e.target.closest("[data-rm]");
+  if(dl){const it=queue[+dl.dataset.dl];download(it.result.blob,it.result.name)}
+  if(rm){queue.splice(+rm.dataset.rm,1);render()}
+});
+const drop=$("drop");drop.onclick=()=>$("fileInput").click();
+$("fileInput").onchange=e=>addFiles([...e.target.files]);
+["dragover","dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.toggle("over",ev==="dragover");if(ev==="drop")addFiles([...e.dataTransfer.files])}));
+$("quality").oninput=e=>$("qVal").textContent=e.target.value;
+$("preset").onchange=e=>{const p={web:[1600,1600,80],thumb:[480,480,75],social:[1080,1080,85],print:[0,0,95]}[e.target.value];
+  if(p){$("maxW").value=p[0];$("maxH").value=p[1];$("quality").value=p[2];$("qVal").textContent=p[2];toast("Preset applied — press “Compress all”")}};
+$("clear").onclick=()=>{queue=[];render();$("status").textContent="";toast("Queue cleared")};
+async function makeSamples(){
+  const scenes=[["mountain-photo",2400,1600,["#38bdf8","#1e3a8a"],"Mountain"],["city-photo",2000,1333,["#f59e0b","#7c2d12"],"City"],["product-photo",1800,1800,["#a78bfa","#312e81"],"Product"]];
+  for(const[name,w,h,cols,label]of scenes){
+    const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+    const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);x.fillStyle=g;x.fillRect(0,0,w,h);
+    for(let i=0;i<2600;i++){x.fillStyle="rgba(255,255,255,"+(Math.random()*.25)+")";x.fillRect(Math.random()*w,Math.random()*h,3,3)}
+    x.fillStyle="#ffffffdd";x.font="bold "+Math.round(w/14)+"px system-ui";x.fillText(label,w*.08,h*.55);
+    const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+    await addFiles([new File([blob],name+".png",{type:"image/png"})]);
+  }toast("3 sample photos added — press “Compress all”");
+  document.getElementById("tool").scrollIntoView({behavior:"smooth"});
+}
+$("sample").onclick=makeSamples;$("heroSample").onclick=makeSamples;
+
+$("process").onclick=async()=>{
+  if(!queue.length){toast("Add at least one image first (or use sample photos).");return}
+  const format=$("format").value,q=+$("quality").value/100,maxW=+$("maxW").value||0,maxH=+$("maxH").value||0;
+  const ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[format];
+  $("process").disabled=true;
+  for(let i=0;i<queue.length;i++){
+    const it=queue[i];$("status").textContent="Processing "+(i+1)+" of "+queue.length+": "+it.name+"…";
+    const bmp=await createImageBitmap(it.file);
+    const[w,h]=fitSize(bmp.width,bmp.height,maxW,maxH);
+    const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+    if(format==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,w,h)}
+    x.drawImage(bmp,0,0,w,h);
+    const blob=await new Promise(r=>c.toBlob(r,format,q));
+    if(!blob){toast("Encoding failed for "+it.name);continue}
+    if(blob.type!==format)toast("Note: browser produced "+blob.type+" instead of "+format+" for "+it.name+" (reported, not hidden).");
+    const outName=it.name.replace(/\.[^.]+$/,"")+"-compressed."+ext;
+    it.result={blob,url:URL.createObjectURL(blob),w,h,name:outName,format:blob.type};
+    hist.unshift({when:new Date().toLocaleString(),name:outName,format:blob.type.replace("image/","").toUpperCase(),size:blob.size,saved:Math.round((1-blob.size/it.file.size)*100)});
+    render();
+  }
+  saveHist();$("process").disabled=false;
+  $("status").innerHTML='<span class="ok">Done.</span> Download files individually or grab the ZIP.';
+};
+
+/* minimal ZIP writer (stored entries + CRC32) — real ZIP, no library */
+const CRC_TABLE=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+async function makeZip(entries){ // [{name,blob}]
+  const enc=new TextEncoder(),parts=[],central=[];let offset=0;
+  for(const e of entries){
+    const data=new Uint8Array(await e.blob.arrayBuffer()),name=enc.encode(e.name),crc=crc32(data);
+    const head=new DataView(new ArrayBuffer(30));
+    head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(8,0,true);
+    head.setUint32(14,crc,true);head.setUint32(18,data.length,true);head.setUint32(22,data.length,true);head.setUint16(26,name.length,true);
+    parts.push(new Uint8Array(head.buffer),name,data);
+    const cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);cen.setUint16(4,20,true);cen.setUint16(6,20,true);
+    cen.setUint32(16,crc,true);cen.setUint32(20,data.length,true);cen.setUint32(24,data.length,true);
+    cen.setUint16(28,name.length,true);cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),name);
+    offset+=30+name.length+data.length;
+  }
+  const cenSize=central.reduce((s,p)=>s+p.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);
+  end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+  return new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:"application/zip"});
+}
+$("downloadAll").onclick=async()=>{
+  const done=queue.filter(q=>q.result);if(!done.length)return;
+  const zip=await makeZip(done.map(q=>({name:q.result.name,blob:q.result.blob})));
+  download(zip,"pixelpress-images.zip");toast("ZIP with "+done.length+" image(s) downloaded ("+fmtBytes(zip.size)+")");
+};
+$("exportHist").onclick=()=>{const csv="when,file,format,size_bytes,saved_percent\n"+hist.map(h=>[h.when,h.name,h.format,h.size,h.saved].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+  download(new Blob([csv],{type:"text/csv"}),"pixelpress-history.csv");toast("History exported as CSV")};
+$("clearHist").onclick=()=>{hist=[];saveHist();toast("History cleared")};
+
+const plans=[["Free",0,["Guest batch up to 10 images","JPEG/PNG/WebP output (browser permitting)","Account history with 30-day expiry"]],
+["Pro",999,["Batch up to 30 images","Private saved library + ZIP download","Higher limits (owner to define)"]],
+["Team",2499,["Everything in Pro","Shared workspace (not in this build)","Owner to define seats"]]];
+$("plans").innerHTML=plans.map(([n,p,f],i)=>'<div class="card"'+(i===1?' style="border:2px solid #7c3aed"':"")+'>'+(i===1?'<span class="badge">Most popular</span>':"")+"<h3>"+n+'</h3><p class="price">₹'+p.toLocaleString("en-IN")+"<small>/month (sample)</small></p><ul>"+f.map(x=>"<li>"+esc(x)+"</li>").join("")+'</ul><button class="btn'+(i?"":" alt")+'" data-plan="'+n+'">'+(p?"Choose "+n:"Start free")+"</button></div>").join("");
+$("plans").addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(!b)return;
+  toast(b.dataset.plan==="Free"?"The compressor above is fully working — no signup needed in this demo.":"Payments are not connected in this build (honest simulation): an admin assigns the "+b.dataset.plan+" plan manually until the owner connects a gateway.")});
+
+render();renderHist();
+</script></body></html>

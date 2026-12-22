@@ -1,0 +1,8 @@
+# Route everything to public/ and block private directories (Apache).
+# Best practice: point the document root at public/ instead.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(app|config|database|storage|scripts|tests)(/|$) - [F,L]
+RewriteRule ^$ public/index.php [L]
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

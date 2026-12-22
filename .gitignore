@@ -1,0 +1,12 @@
+config/config.php
+storage/demo.sqlite
+storage/private/*
+storage/logs/*
+!storage/private/.gitkeep
+!storage/logs/.gitkeep
+*.log
+.env
+.env.*
+!.env.example
+config.php
+*.sqlite
